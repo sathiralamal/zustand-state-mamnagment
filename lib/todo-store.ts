@@ -18,6 +18,19 @@ export const useTodoStore = create<TodoStore>((set) => ({
     }));
   },
 
+  updateTodo: (id: string, updates: Partial<Todo>) =>
+    set((state) => ({
+      todos: state.todos.map((todo) =>
+        todo.id === id ? { ...todo, ...updates } : todo
+      ),
+    })),
+
+  deleteTodo: (id: string) =>
+    set((state) => ({
+      todos: state.todos.filter((todo) => todo.id !== id),
+    })),
+
+  // keep the old API for convenience
   updateState: (id: string) =>
     set((state) => ({
       todos: state.todos.map((todo) =>

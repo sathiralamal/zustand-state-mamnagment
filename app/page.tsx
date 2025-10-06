@@ -21,12 +21,15 @@ export default function Home() {
           <li className="bg-gray-100 p-2 rounded-md">No todos yet</li>
         )}
         {todos.map((todo: any, index: any) => (
-          <li
-            key={index}
-            className="bg-gray-100 p-2 justify-between rounded-md"
-          >
-            <TodoItem todo={todo} />
-          </li>
+          <>
+            <li
+              key={index}
+              className="bg-gray-100 p-4 justify-between rounded-md"
+            >
+              <TodoItem todo={todo} />
+            </li>
+            <br />
+          </>
         ))}
       </ul>
     </div>
